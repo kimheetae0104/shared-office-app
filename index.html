@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareOffice - 프리미엄 공유오피스 모아보기</title>
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Phosphor Icons for modern icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="glass-header">
+        <div class="container header-container">
+            <h1 class="logo">
+                <i class="ph-fill ph-buildings"></i> ShareOffice
+            </h1>
+            <nav class="nav-links">
+                <a href="#" class="active">Discover</a>
+                <a href="#">Locations</a>
+                <a href="#">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search and Filter Section -->
+        <section class="hero-section">
+            <h2 class="hero-title">Find Your Perfect<br><span class="highlight">Workspace</span></h2>
+            <p class="hero-subtitle">최적의 업무 환경을 제공하는 프리미엄 공유오피스를 만나보세요.</p>
+
+            <div class="search-filter-bar glass-panel">
+                <div class="search-input-wrapper">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="지점명이나 지역을 검색해보세요...">
+                    <button id="nearMeBtn" class="near-me-btn">
+                        <i class="ph ph-navigation-arrow-circle"></i>
+                        내 주변
+                    </button>
+                </div>
+
+                <div class="filter-group">
+                    <select id="brandFilter" class="glass-select">
+                        <option value="all">모든 브랜드</option>
+                        <option value="wework">위워크</option>
+                        <option value="fastfive">패스트파이브</option>
+                        <option value="sparkplus">스파크플러스</option>
+                        <option value="studycafe">스터디카페 (회의실)</option>
+                    </select>
+
+                    <select id="regionFilter" class="glass-select">
+                        <option value="all">모든 지역</option>
+                        <option value="강남구">강남구</option>
+                        <option value="서초구">서초구</option>
+                        <option value="마포구">마포구</option>
+                        <option value="중구">중구</option>
+                        <option value="종로구">종로구</option>
+                        <option value="영등포구">영등포구</option>
+                        <option value="성동구">성동구</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="amenity-tags" id="amenityTags">
+                <button class="tag glass-btn" data-amenity="24hours">24시간 개방</button>
+                <button class="tag glass-btn" data-amenity="parking">주차 가능</button>
+                <button class="tag glass-btn" data-amenity="meeting_room">미팅룸</button>
+                <button class="tag glass-btn" data-amenity="studio">스튜디오</button>
+                <button class="tag glass-btn" data-amenity="snack">스낵바</button>
+            </div>
+        </section>
+
+        <!-- Office List Section -->
+        <section class="office-list-section">
+            <div class="list-header">
+                <h3>검색 결과 <span id="resultCount" class="highlight-text">0</span>건</h3>
+                <div class="view-toggles">
+                    <button class="icon-btn active"><i class="ph ph-squares-four"></i></button>
+                    <button class="icon-btn"><i class="ph ph-list"></i></button>
+                </div>
+            </div>
+
+            <div class="office-grid" id="officeList">
+                <!-- Data will be populated here via JS -->
+            </div>
+
+            <div id="noResults" class="no-results hidden">
+                <i class="ph ph-file-dashed"></i>
+                <p>조건에 맞는 공유오피스가 없습니다.</p>
+                <button class="btn-primary" id="resetFiltersBtn">초기화</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Template for Office Details -->
+    <div class="modal-overlay" id="officeModal">
+        <div class="modal-content glass-panel">
+            <button class="close-btn" id="closeModalBtn"><i class="ph ph-x"></i></button>
+            <div id="modalBody">
+                <!-- Modal content will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
